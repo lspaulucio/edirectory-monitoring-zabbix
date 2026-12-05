@@ -72,7 +72,7 @@ The parameters `<USER_DN>` and `<USER_PWD>` will be passed dynamically through `
 You can automate this process using the Ansible playbook available in this repository.
 For this adjust the `inventory.ini` file inside `ansible` folder with the target servers you want to monitor.
 
-After adjust the `inventory.ini` file just execute the following ansible command:
+After adjust the `inventory.ini` file just execute the following command:
 
 ```bash
 git clone https://github.com/lspaulucio/edirectory-monitoring-zabbix.git
