@@ -12,6 +12,8 @@ This repository has templates for the following Opentext products:
 
 - eDirectory and Identity Manager
 
+---
+
 ### eDirectory and Identity Manager
 
 This template covers core health, directory state, security certificates, and service availability metrics across eDirectory and Identity Manager, including:
