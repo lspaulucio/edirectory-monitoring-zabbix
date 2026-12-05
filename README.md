@@ -125,6 +125,15 @@ After linking the template to your monitored hosts, navigate to the host (or tem
 - To see the template starting to work you **have** to configure the **EDIR.MONITORING.USR** and **EDIR.MONITORING.PWD** macro in the template (or host).
   <img width="1912" height="794" alt="image" src="https://github.com/user-attachments/assets/33852535-dad8-4f0b-844b-08f9fddfa69f" />
 
+## Template Working
+<img width="1537" height="773" alt="image" src="https://github.com/user-attachments/assets/413416e0-84b4-44f0-bb35-85910d237bfb" />
+<img width="1560" height="136" alt="image" src="https://github.com/user-attachments/assets/91b5a39a-befe-41d0-ba40-4e0ce49bf3c3" />
+<img width="1526" height="93" alt="image" src="https://github.com/user-attachments/assets/58f8be16-58d4-4693-889f-b5232ddb4330" />
+<img width="1614" height="219" alt="image" src="https://github.com/user-attachments/assets/e56960db-0ebe-45c6-af82-89991e620c04" />
+<img width="1574" height="619" alt="image" src="https://github.com/user-attachments/assets/b83a849c-2590-4687-8bc2-852466d32c67" />
+
+
+
 ## 3. Preprocessing script
 
 The preprocessing script can be found in the item `Get eDirectory monitoring informations`.
