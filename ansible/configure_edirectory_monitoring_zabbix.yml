@@ -1,0 +1,19 @@
+---
+- name: Deploy Zabbix UserParameters for OpenText eDirectory & IDM
+  hosts: edirectory_servers
+  become: yes
+  tasks:
+    - name: Create UserParameter configuration file
+      copy:
+        dest: /etc/zabbix/zabbix_agent2.d/edirectory-monitoring.conf
+        content: 'UserParameter=edirectory.monitor.discovery[*],LDAPTLS_REQCERT=allow ldapsearch -x -H "ldaps://localhost:636" -b cn=monitor -D $1 -w $2 "(cn=*)"'
+        owner: root
+        group: zabbix
+        mode: '0640'
+      notify: Restart Zabbix Agent
+
+  handlers:
+    - name: Restart Zabbix Agent
+      service:
+        name: zabbix-agent2.service
+        state: restarted

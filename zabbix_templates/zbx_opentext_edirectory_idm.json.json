@@ -1,0 +1,3358 @@
+{
+    "zabbix_export": {
+        "version": "7.4",
+        "template_groups": [
+            {
+                "uuid": "a571c0d144b14fd4a87a9d9b2aa9fcd6",
+                "name": "Templates/Applications"
+            }
+        ],
+        "templates": [
+            {
+                "uuid": "3da565dae8d248a8826d03c0f8303c9f",
+                "template": "Opentext - eDirectory and IDM Engine - Agente Zabbix",
+                "name": "Opentext - eDirectory and IDM Engine - Agente Zabbix",
+                "groups": [
+                    {
+                        "name": "Templates/Applications"
+                    }
+                ],
+                "items": [
+                    {
+                        "uuid": "233ba43831c54dc2a5612957f324a736",
+                        "name": "Get Cache Statistics",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.recordManager.cacheStatistics"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "12dc465591f84cf3b1a60453ae6ecb86",
+                        "name": "Cache Statistics - Cache Fault Looks - Block Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[CacheFaultLooks, BlockCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.CacheFaultLooks.BlockCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "183b8ccf3a544a70b7cd515cc443e64d",
+                        "name": "Cache Statistics - Cache Fault Looks - Entry Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[CacheFaultLooks, EntryCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.CacheFaultLooks.EntryCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b4973c70f4b0499f8cf68f2b120157d7",
+                        "name": "Cache Statistics - Cache Fault Looks - Total",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[CacheFaultLooks, Total]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.CacheFaultLooks.Total"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "f2f11f6a50de45fdb5dea89b9ae0cd90",
+                        "name": "Cache Statistics - CacheFaults - Block Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[CacheFaults, BlockCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.CacheFaults.BlockCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "42fec3f54b9542d8a0272612ce704069",
+                        "name": "Cache Statistics - Cache Faults - Entry Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[CacheFaults, EntryCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.CacheFaults.EntryCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "0a15901b63f54fb586ab0ec4ff90acfe",
+                        "name": "Cache Statistics - CacheFaults - Total",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[CacheFaults, Total]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.CacheFaults.Total"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "e93271d75a3b4bcf8f0c39778b9a653c",
+                        "name": "Cache Statistics - Current Size - Block Cache Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[CurrentSize, BlockCacheSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.CurrentSize.BlockCacheSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "cd0ee626549d4c7fb67ba1048a356a03",
+                        "name": "Cache Statistics - Current Size - Entry Cache Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[CurrentSize, EntryCacheSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.CurrentSize.EntryCacheSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "88cb07136d8144cdba26cef302cb5ed8",
+                        "name": "Cache Statistics - Current Size - Total Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[CurrentSize, TotalSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.CurrentSize.TotalSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "0d78805cb5184640b501b435620be08b",
+                        "name": "Cache Statistics - Hit Looks - Block Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[HitLooks, BlockCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.HitLooks.BlockCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "77b211e38d9242f797f556bd8d01f32f",
+                        "name": "Cache Statistics - Hit Looks - Entry Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[HitLooks, EntryCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.HitLooks.EntryCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "193780ca8c1648479c58697c26e69c07",
+                        "name": "Cache Statistics - Hit Looks - Total",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[HitLooks, Total]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.HitLooks.Total"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "625c077c9daa407280730edd868b46fc",
+                        "name": "Cache Statistics - Hits - Block Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[Hits, BlockCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Hits.BlockCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "10f1a41ae92e409d85358c48b3bd01f7",
+                        "name": "Cache Statistics - Hits - Entry Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[Hits, EntryCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Hits.EntryCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "177e76093ef6463f878e43158e8c0d24",
+                        "name": "Cache Statistics - Hits - Total",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[Hits, Total]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Hits.Total"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "374a8c9fabcf4ab5be9092f73aeb0906",
+                        "name": "Cache Statistics - Items Cached - Block Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[ItemsCached, BlockCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ItemsCached.BlockCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "258f17ccdd7a4125a182f3a06c745001",
+                        "name": "Cache Statistics - Items Cached - Entry Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[ItemsCached, EntryCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ItemsCached.EntryCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b6bc976808d94bdb983ff3ae9185ecc4",
+                        "name": "Cache Statistics - Items Cached - Total",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[ItemsCached, Total]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ItemsCached.Total"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "42902ce94a4b4a9fb3347e240cc1051f",
+                        "name": "Cache Statistics - Maximum Size - Block Cache Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[MaximumSize, BlockCacheSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.MaximumSize.BlockCacheSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "3218cc55c94f4ae0a1f2a5477e286710",
+                        "name": "Cache Statistics - Maximum Size - Entry Cache Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[MaximumSize, EntryCacheSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.MaximumSize.EntryCacheSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "527fbe14b1c34ed1b8d7d6f9e527775a",
+                        "name": "Cache Statistics - Maximum Size - Total Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[MaximumSize, TotalSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.MaximumSize.TotalSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "ad176f24aa654fe4a33fc97ef82d61e9",
+                        "name": "Cache Statistics - Old Version Cached Count - Block Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[OldVersionCachedCount, BlockCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OldVersionCachedCount.BlockCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "a8bb14b0dc7245bb81d2097218a48cb9",
+                        "name": "Cache Statistics - Old Version Cached Count - Entry Cache",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[OldVersionCachedCount, EntryCache]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OldVersionCachedCount.EntryCache"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "a940e1d3dbb14976b3bcd208aba32162",
+                        "name": "Cache Statistics - Old Version Cached Count - Total",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[OldVersionCachedCount, Total]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OldVersionCachedCount.Total"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "6d114809d6f54d1bbd0d12cdfb00eea9",
+                        "name": "Cache Statistics - Old Version Cached Size - Block Cache Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[OldVersionCachedSize, BlockCacheSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OldVersionCachedSize.BlockCacheSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "f4aaf2c5e7a7406e89e9f83bed41352e",
+                        "name": "Cache Statistics - Old Version Cached Size - Entry Cache Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[OldVersionCachedSize, EntryCacheSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OldVersionCachedSize.EntryCacheSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "8d353679e7f54e95838ac2a353fa1297",
+                        "name": "Cache Statistics - Old Version Cached Size - Total Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.cache.statistics[OldVersionCachedSize, TotalSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OldVersionCachedSize.TotalSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.cache.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "cache"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "1a9d7851ebb24915bbfa749bce8413ed",
+                        "name": "Get DClient Informations",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dclient",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.dclient"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b39c83784308465d932b8fd9d87a1a40",
+                        "name": "DClient - Out Bound Connection - Max Out Bound Connection",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dclient[OutBoundConnection,MaxOutBoundConnection]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OutBoundConnection.MaxOutBoundConnection"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dclient"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dclient"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b7df7be5d31d44598fc0e0bafb7eadc1",
+                        "name": "DClient - Out Bound Connection - Refused Out Bound Connection",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dclient[OutBoundConnection,RefusedOutBoundConnection]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OutBoundConnection.RefusedOutBoundConnection"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dclient"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dclient"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "6c19624d2a04423183db4502a197d4ae",
+                        "name": "DClient - Out Bound Connection - Total Open Out Bound Connection",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dclient[OutBoundConnection,TotalOpenOutBoundConnection]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OutBoundConnection.TotalOpenOutBoundConnection"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dclient"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dclient"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "a2005caf1d9c4a038d9c3e658314115c",
+                        "name": "DClient - Out Bound Context - Active Out Bound Context Count",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dclient[OutBoundContext,ActiveOutBoundContextCount]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OutBoundContext.ActiveOutBoundContextCount"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dclient"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dclient"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "545c5226a4d140a190ec0e587ad8226e",
+                        "name": "DClient - Out Bound Context - Total Out Bound Context Count",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dclient[OutBoundContext,TotalOutBoundContextCount]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OutBoundContext.TotalOutBoundContextCount"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dclient"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dclient"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b12ea388652c45edbe1a3b6f01042ea0",
+                        "name": "Get DHost Informations",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.dhost"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "ce84466983ea4460bb194834274ccc54",
+                        "name": "DHost - In Bound Connection - In Bound Connection Count",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[InBoundConnection,InBoundConnectionCount]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.InBoundConnection.InBoundConnectionCount"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "5a81d7bf75dd4f94893f6f0651eca566",
+                        "name": "DHost - In Bound Connection - Max In Bound Connection",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[InBoundConnection,MaxInBoundConnection]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.InBoundConnection.MaxInBoundConnection"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "a360a7765e184655a4bace7c3f025c9f",
+                        "name": "DHost - ThreadPool - Thread Max Wait Time",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadMaxWaitTime]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadMaxWaitTime"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "31392db57cf144ed94cf2b10453bbf87",
+                        "name": "DHost - ThreadPool - Thread Min Wait Time",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadMinWaitTime]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadMinWaitTime"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "6d9fd43343b047288521dce8c3cc7852",
+                        "name": "DHost - ThreadPool - Thread Peak Workers",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadPeakWorkers]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadPeakWorkers"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "f83ef12cab5b4c15bf91a3b666589b65",
+                        "name": "DHost - ThreadPool - Thread Pool Ready Queue Items",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadPoolReadyQueueItems]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadPoolReadyQueueItems"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "f142997842f9443fa8d3fcbe6bfdfde5",
+                        "name": "DHost - ThreadPool - Thread Pool Ready Queue Max Wait Time",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadPoolReadyQueueMaxWaitTime]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadPoolReadyQueueMaxWaitTime"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "6e242184a4e84d2e91f9f8d2b618dd21",
+                        "name": "DHost - ThreadPool - Threads Died",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadsDied]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadsDied"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "fe693622e3e3466e9ce0261a305b5b76",
+                        "name": "DHost - ThreadPool - Threads Idle",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadsIdle]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadsIdle"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "a5e890dd6dee4744a1343de33b66decd",
+                        "name": "DHost - ThreadPool - Threads Spawned",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadsSpawned]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadsSpawned"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "7c228c13898142ecabae13cfd968a75b",
+                        "name": "DHost - ThreadPool - Threads Workers",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadsWorkers]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadsWorkers"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b03a2f91e15a4fdb94df77b127bfb1d4",
+                        "name": "DHost - ThreadPool - Thread Waiting Queue Items",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadWaitingQueueItems]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadWaitingQueueItems"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "dc4011c4225b49adab06d6b55514217f",
+                        "name": "DHost - ThreadPool - Thread Waiting Queue Peak Items",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dhost[ThreadPool,ThreadWaitingQueuePeakItems]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ThreadPool.ThreadWaitingQueuePeakItems"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dhost"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dhost"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "6a319f5edb574f9a83fbd3e18c2c0e06",
+                        "name": "Get DIB informations",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dib",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.recordManager.dib"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "e38b3e951e884ab5b080c04658601a4f",
+                        "name": "DIB - File Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dib[DIBFileSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.DIBFileSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dib"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dib"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "475fe8358d034c8f8cda8c762d8c37fa",
+                        "name": "DIB - Total Size",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dib[TotalDIBSize]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.TotalDIBSize"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dib"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dib"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b940a5ec9a4944c3ab9e65e968f1fde9",
+                        "name": "DIB - Current Transaction ID",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.dib[transactionID]",
+                        "description": "Critical number for the Transaction ID: 4026531840",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.CurrentTransactionID"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.dib"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "dib"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "a9fd6a654df64f3bb2fc43b57193a943",
+                                "expression": "max(/Opentext - eDirectory and IDM Engine - Agente Zabbix/edirectory.monitor.dependent.dib[transactionID],3m)>={$TRANSACTION_ID:CRITICAL85}",
+                                "name": "eDirectory: DIB - Current Transaction ID - 85%",
+                                "priority": "AVERAGE",
+                                "dependencies": [
+                                    {
+                                        "name": "eDirectory: DIB - Current Transaction ID - 90%",
+                                        "expression": "max(/Opentext - eDirectory and IDM Engine - Agente Zabbix/edirectory.monitor.dependent.dib[transactionID],1m)>={$TRANSACTION_ID:CRITICAL90}"
+                                    }
+                                ]
+                            },
+                            {
+                                "uuid": "1d30166679c84cfb954b7208ef1753e7",
+                                "expression": "max(/Opentext - eDirectory and IDM Engine - Agente Zabbix/edirectory.monitor.dependent.dib[transactionID],1m)>={$TRANSACTION_ID:CRITICAL90}",
+                                "name": "eDirectory: DIB - Current Transaction ID - 90%",
+                                "priority": "HIGH"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "042b993ce6eb42eda3b9af7e1f701e04",
+                        "name": "Get drivers informations",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.drivers",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.idm.driverSet.drivers"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "d174dc19c64e4fbba3aeb8c19adc4cff",
+                        "name": "Get Driver Set Informations",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.driverset",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.idm.driverSet"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "537e496b18f54c7f81d358edcf8a79b2",
+                        "name": "IDM - Driver Set - Drivers with autoStart",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.idm.driverset[autoStartCount]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.autoStartCount"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.driverset"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "driverSet"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "db4574ac5767416bb8008c853e77c7b1",
+                        "name": "IDM - Driver Set - Drivers disabled",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.idm.driverset[disabledCount]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.disabledCount"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.driverset"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "driverSet"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "87a5efedc73146a4a80719cc5556f710",
+                        "name": "IDM - Driver Set - Drivers with manualStart",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.idm.driverset[manualStartCount]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.manualStartCount"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.driverset"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "driverSet"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "c13bf73144c94d118daacb6324a70552",
+                        "name": "IDM - Driver Set - Total number of drivers",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.idm.driverset[numberOfDrivers]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.numberOfDrivers"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.driverset"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "driverSet"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "3aab4599c6cd4606a9cf6420d020f23f",
+                        "name": "IDM - Driver Set - Drivers running",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.idm.driverset[running]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.running"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.driverset"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "driverSet"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "36caebf88a5f4476afa74215c9208936",
+                        "name": "IDM - Driver Set - Drivers stopped",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.idm.driverset[stopped]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.stopped"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.driverset"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "driverSet"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "6a6749e4e230460fa0ae40fd821af54c",
+                        "name": "IDM - Engine version",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.idm.engine",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.idm.engine.version"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "engine"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "c89a0b1a0aa44b92916567ec4997497f",
+                        "name": "Get JVM - Memory Stats",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.jvm.memory",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.idm.jvm_stats.memory_stats"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "95f4fdab94f24b3aba9a73bb9958a11c",
+                        "name": "JVM - Memory Stats - Comitted Heap",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.jvm.memory[heap, comitted]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.heap.comitted"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.jvm.memory"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "jvm"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "2b5d660627f34ec5ae432a5dd7a1e0f1",
+                        "name": "JVM - Memory Stats - Initial Heap",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.jvm.memory[heap, initial]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.heap.initial"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.jvm.memory"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "jvm"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "4c04898c132546c0931359fca3d59ff7",
+                        "name": "JVM - Memory Stats - Total Heap",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.jvm.memory[heap, total]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.heap.total"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.jvm.memory"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "jvm"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "331ac3a993e4419992d9b3261343cb93",
+                        "name": "JVM - Memory Stats - Used Heap",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.jvm.memory[heap, used]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.heap.used"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.jvm.memory"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "jvm"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "c4f963655edd43eaa94a3cd82f3732dc",
+                        "name": "Get JVM - Thread Stats",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.jvm.thread",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.idm.jvm_stats.thread_stats"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "7b3a8699ffe54e9bb0f7e604bf1b2683",
+                        "name": "JVM - Thread Stats - Current Count",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.jvm.thread[current_count]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.current_count"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.jvm.thread"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "jvm"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "d64d0c1a9df34f4288df0eb7e1aca314",
+                        "name": "JVM - Thread Stats - Daemon Count",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.jvm.thread[daemon_count]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.daemon_count"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.jvm.thread"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "jvm"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "0bf3d834993948769cf6997e65cd3b1c",
+                        "name": "JVM - Thread Stats - Peak Count",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.jvm.thread[peak_count]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.peak_count"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.jvm.thread"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "jvm"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "3c40fc4a03b945aab0b4613c557f59d2",
+                        "name": "JVM - Thread Stats - Total Shared Count",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.jvm.thread[total_shared_count]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.total_shared_count"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.jvm.thread"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "jvm"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "4fef03c245774af0a53e38774f1e2150",
+                        "name": "Get LDAP - Statistics",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.ldap.ldapStatistics"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "6cc4d142408d45b7a700902c0dc7c07a",
+                        "name": "LDAP - Statistics - Bindings - Bind Security Errors",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[bindings, securityErrors]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Bindings.bindSecurityErrors"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "63a61bfb311f426397d880e2471d52ef",
+                        "name": "LDAP - Statistics - Bindings - Simple Auth Binds",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[bindings, simpleAuthBinds]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Bindings.simpleAuthBinds"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "997f6f93b2074b25b2aad3330935af27",
+                        "name": "LDAP - Statistics - Bindings - Strong Auth Binds",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[bindings, strongAuthBinds]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Bindings.strongAuthBinds"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "33eb3d474cf846398617fb4246f05605",
+                        "name": "LDAP - Statistics - Bindings - UnAuth Binds",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[bindings, unAuthBinds]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Bindings.unAuthBinds"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "f0b302e5a32a44dd8bd3102381007e0d",
+                        "name": "LDAP - Statistics - Errors - Errors",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[errors, errors]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Errors.errors"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "c88de0d26a734de38a36b845cdaf18de",
+                        "name": "LDAP - Statistics - Errors - Security Errors",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[errors, securityErrors]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Errors.securityErrors"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "0a393742ac134521a8707c5bc2fb276b",
+                        "name": "LDAP - Statistics - Incoming Operations - Abandon Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, abandonOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.abandonOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "8ef4ee2ad3244f72a7e7c6b0393b4448",
+                        "name": "LDAP - Statistics - Incoming Operations - Add Entry Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, addEntryOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.addEntryOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "8f25ef0fc657486f8f747c742cd9ab1e",
+                        "name": "LDAP - Statistics - Incoming Operations - Compare Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, compareOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.compareOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "c435faabdfa74caaa5e160216cba6cf2",
+                        "name": "LDAP - Statistics - Incoming Operations - Extended Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, extendedOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.extendedOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "137c3f84cf804082876b7c6efec0330a",
+                        "name": "LDAP - Statistics - Incoming Operations - In Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, inOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.inOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "83330c460dd54c3c9bcf856766561870",
+                        "name": "LDAP - Statistics - Incoming Operations - List Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, listOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.listOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "c95fcd63e3a64d6b917173ddf48266c1",
+                        "name": "LDAP - Statistics - Incoming Operations - Modify Entry Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, modifyEntryOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.modifyEntryOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "10b006c80b9e49d581199cbc83d0e2c1",
+                        "name": "LDAP - Statistics - Incoming Operations - Modify RDN Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, modifyRDNOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.modifyRDNOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "ea3166b098234c9b92e6be655f87fe81",
+                        "name": "LDAP - Statistics - Incoming Operations - One Level Search Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, oneLevelSearchOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.oneLevelSearchOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "572e093bee4a48b3b8af1066d1d86ded",
+                        "name": "LDAP - Statistics - Incoming Operations - Read Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, readOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.readOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "1c7380f260b74595a2abb9c8115e7390",
+                        "name": "LDAP - Statistics - Incoming Operations - Remove Entry Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, removeEntryOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.removeEntryOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "f15d8ab380fb4a1cb3c371eaf6e8c92f",
+                        "name": "LDAP - Statistics - Incoming Operations - Search Ops",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[incomingOperations, searchOps]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.IncomingOperations.searchOps"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b26a0e6345ea4acc92e4aa8103e05232",
+                        "name": "LDAP - Statistics - Outgoing Operations - Chainings",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[outgoingOperations, chainings]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OutgoingOperations.chainings"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "9ad1df18b75d4cd2bca2f11b5ddefb13",
+                        "name": "LDAP - Statistics - Outgoing Operations - Referrals Returned",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[outgoingOperations, referralsReturned]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.OutgoingOperations.referralsReturned"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "74f38c9435db43d7be1d89441f93c3c9",
+                        "name": "LDAP - Statistics - Replications - Rep Updates In",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[replications, repUpdatesIn]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Replications.repUpdatesIn"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "2f41349e834c4835b5d5795c7b14a372",
+                        "name": "LDAP - Statistics - Replications - Rep Updates Out",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[replications, repUpdatesOut]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.Replications.repUpdatesOut"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "d8dc09bcdf2d4bafae12b9307a3f1da6",
+                        "name": "LDAP - Statistics - Traffic Volume - InBytes",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[trafficVolume, inBytes]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.TrafficVolume.inBytes"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "71b7726d3ad14f42b4b3882c7d6d7e1d",
+                        "name": "LDAP - Statistics - Traffic Volume - OutBytes",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.ldap.statistics[trafficVolume, outBytes]",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.TrafficVolume.outBytes"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.ldap.statistics"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory",
+                                "value": "LDAP"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "2031a98c8827449d9a5b56f2a0b6f047",
+                        "name": "eDirectory - Uptime",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.uptime",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.agent.status.eDirectoryUpTime"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "acd0f34e5cd6404ebbdf37492fce08a2",
+                        "name": "eDirectory - Agent Version",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.version",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.agent.status.eDirectoryAgentVersion"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "eDirectory"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "1c6db8a5341348fb88aa2111706b7acb",
+                        "name": "Get Workflow Stats",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.workflows",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.idm.workflowStats.workflowStatisticsInfo"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "0a98d11d231f48b5a3b02d55c3bdbae1",
+                        "name": "Workflows - Workflows Statistics - Completed Workflows In Last 1 Min",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.workflows.statistics[completedWorkflowsInLast1Min]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.completedWorkflowsInLast1Min"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.workflows"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "workflows"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "71c20067b8884e18a80866395e8a4a4a",
+                        "name": "Workflows - Workflows Statistics - Completed Workflows In Last 5 Mins",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.workflows.statistics[completedWorkflowsInLast5Mins]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.completedWorkflowsInLast5Mins"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.workflows"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "workflows"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "16549e4e16174f1baa3738ff9cdfa881",
+                        "name": "Workflows - Workflows Statistics - Completed Workflows In Last 10 Secs",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.workflows.statistics[completedWorkflowsInLast10Secs]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.completedWorkflowsInLast10Secs"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.workflows"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "workflows"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "926f47152a8f4299936ccea281bc51d3",
+                        "name": "Workflows - Workflows Statistics - Completed Workflows",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.workflows.statistics[completedWorkflows]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.completedWorkflows"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.workflows"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "workflows"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "51f8d688b90e4565a4827093e2e173c5",
+                        "name": "Workflows - Workflows Statistics - Failed Workflows",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.workflows.statistics[failedWorkflows]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.failedWorkflows"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.workflows"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "workflows"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "09f0a24b783649f0885c20fd3b3c7127",
+                        "name": "Workflows - Workflows Statistics - In Progress Workflows",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.workflows.statistics[inProgressWorkflows]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.inProgressWorkflows"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.workflows"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "workflows"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "35ff87a560674ae8b880d70bd5430663",
+                        "name": "Workflows - Workflows Statistics - New Requests In Last 1 Min",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.workflows.statistics[newRequestsInLast1Min]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.newRequestsInLast1Min"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.workflows"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "workflows"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "de8727cbe82b400fa312597b0f4ff426",
+                        "name": "Workflows - Workflows Statistics - New Requests In Last 5 Mins",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.workflows.statistics[newRequestsInLast5Mins]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.newRequestsInLast5Mins"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.workflows"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "workflows"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "48aa229755e34a2f82c268ddc2fe891c",
+                        "name": "Workflows - Workflows Statistics - Total Workflows",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.workflows.statistics[totalWorkflows]",
+                        "value_type": "TEXT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.totalWorkflows"
+                                ],
+                                "error_handler": "DISCARD_VALUE"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.workflows"
+                        },
+                        "tags": [
+                            {
+                                "tag": "idm",
+                                "value": "workflows"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "e3924b24273c412c9b93a42bcd038746",
+                        "name": "Get eDirectory monitoring informations",
+                        "key": "edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}]",
+                        "history": "1d",
+                        "value_type": "TEXT",
+                        "description": "The `edirectory.monitor.discovery` key acquires raw information set about the eDirectory and IDM services. Later to be extracted by preprocessing in dependent items.",
+                        "preprocessing": [
+                            {
+                                "type": "MATCHES_REGEX",
+                                "parameters": [
+                                    "# extended LDIF"
+                                ]
+                            },
+                            {
+                                "type": "JAVASCRIPT",
+                                "parameters": [
+                                    "function isBase64(str) {\n  if (typeof str !== 'string') {\n    return false;\n  }\n\n  var trimmed = str.trim();\n  if (trimmed === '') {\n    return false;\n  }\n\n  // 1. Check standard Base64 regex pattern\n  // (Valid characters: A-Z, a-z, 0-9, +, /, with correct padding = or ==)\n  var base64Regex =\n    /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;\n  if (!base64Regex.test(trimmed)) {\n    return false;\n  }\n\n  // 2. Double-check by attempting to decode it with atob()\n  try {\n    atob(trimmed);\n    return true;\n  } catch (e) {\n    return false;\n  }\n}\n\n// Helper function to decode Base64 in Zabbix (Duktape compatible)\nfunction decodeBase64(base64Str) {\n  try {\n    var cleaned = base64Str.trim();\n    // In Zabbix, atob() returns a Uint8Array directly in modern versions,\n    // or a binary string in older versions. This handles both safely:\n    var decoded = atob(cleaned);\n\n    var bytes;\n    if (typeof decoded === 'string') {\n      bytes = new Uint8Array(decoded.length);\n      for (var i = 0; i < decoded.length; i++) {\n        bytes[i] = decoded.charCodeAt(i);\n      }\n    } else {\n      bytes = decoded; // It's already a Uint8Array\n    }\n\n    if (typeof TextDecoder !== 'undefined') {\n      return new TextDecoder('utf-8').decode(bytes);\n    }\n    return String.fromCharCode.apply(null, bytes);\n  } catch (e) {\n    return base64Str; // Fallback to raw string if anything fails\n  }\n}\n\nfunction parseLDIF(value) {\n  // 1. Unfold continuation lines (a line starting with a space continues the previous line)\n  var unfolded = value.replace(/\\r?\\n[ \\t]/g, '');\n\n  // 2. Split into distinct entries by empty lines\n  var rawEntries = unfolded.split(/\\r?\\n\\s*\\r?\\n/);\n  var results = [];\n\n  for (var i = 0; i < rawEntries.length; i++) {\n    var rawEntry = rawEntries[i];\n    var lines = rawEntry\n      .split(/\\r?\\n/)\n      .map(function (l) {\n        return l.trim();\n      })\n      .filter(Boolean);\n    if (lines.length === 0) continue;\n\n    var entry = {};\n\n    for (var j = 0; j < lines.length; j++) {\n      var line = lines[j];\n      // Ignore comments\n      if (line.indexOf('#') === 0) continue;\n\n      // Match key: value or key:: base64Value\n      var match = line.match(/^([^:]+):(:)?\\s*(.*)$/);\n      if (!match) continue;\n\n      var key = match[1];\n      var isBase64 = match[2];\n      var rawVal = match[3];\n\n      var attr = key.trim();\n      var val = rawVal;\n\n      if (isBase64) {\n        val = decodeBase64(rawVal);\n      }\n\n      // 3. Store attributes (convert to array if multiple values exist)\n      if (entry[attr] === undefined) {\n        entry[attr] = val;\n      } else if (Array.isArray(entry[attr])) {\n        entry[attr].push(val);\n      } else {\n        entry[attr] = [entry[attr], val];\n      }\n    }\n\n    if (Object.keys(entry).length > 0) {\n      results.push(entry);\n    }\n  }\n\n  return results;\n}\n\nfunction createStructure() {\n  return {\n    agent: {\n      status: {},\n    },\n    dhost: {},\n    dclient: {},\n    idm: {\n      engine: {},\n      driverSet: {\n        drivers: {},\n      },\n      jvm_stats: {\n        memory_stats: {\n          heap: {},\n        },\n      },\n      workflowStats: {\n        workflowStatisticsInfo: {},\n      },\n    },\n    ldap: {\n      ldapStatistics: {},\n    },\n    recordManager: {\n      cacheStatistics: {},\n      dib: {},\n    },\n  };\n}\n\nfunction generateSummary(parsedData) {\n  var outputData = createStructure();\n\n  const DRIVER_REGEX =\n    /^cn=[^\",]+,cn=drivers,cn=driverSet_Stats,cn=IDM,cn=Monitor/g;\n\n  const LDAPSTATISTICS_REGEX = /^cn=\\w+,cn=LDAPStatistics,cn=LDAP,cn=Monitor/g;\n\n  const DHOST_REGEX = /^cn=\\w+,cn=DHOST,cn=Monitor/g;\n\n  const DCLIENT_REGEX = /^cn=\\w+,cn=Dclient,cn=Monitor/g;\n\n  const CACHESTATISTICS_REGEX =\n    /^cn=\\w+,cn=CacheStatistics,cn=RecordManager,cn=Monitor/g;\n\n  var driversList = [];\n\n  for (i = 0; i < parsedData.length; i++) {\n    var obj = parsedData[i];\n\n    if (obj.hasOwnProperty('dn')) {\n      if (isBase64(obj.dn)) obj.dn = decodeBase64(obj.dn);\n      if (obj.dn.match(DRIVER_REGEX)) {\n        var driverName = obj.dn.split(',')[0].slice(3);\n        obj.name = driverName;\n\n        var driverObject = {};\n\n        driverObject['name'] = driverName;\n        driverObject['dn'] = obj.dn;\n        driverObject['infos'] = {\n          startOption: obj['startOption'],\n          driverState: obj['driver-state'],\n        };\n\n        driversList.push(driverObject);\n      }\n\n      var infos = {};\n\n      if (obj.dn.match(LDAPSTATISTICS_REGEX)) {\n        var metricParent = outputData['ldap']['ldapStatistics'];\n\n        metricName = obj.dn.split(',')[0].slice(3);\n\n        if (metricName === 'Bindings') {\n          infos['bindSecurityErrors'] = obj['bindSecurityErrors'];\n          infos['strongAuthBinds'] = obj['strongAuthBinds'];\n          infos['simpleAuthBinds'] = obj['simpleAuthBinds'];\n          infos['unAuthBinds'] = obj['unAuthBinds'];\n        }\n\n        if (metricName === 'Errors') {\n          infos['securityErrors'] = obj['securityErrors'];\n          infos['errors'] = obj['errors'];\n        }\n\n        if (metricName === 'IncomingOperations') {\n          infos['extendedOps'] = obj['extendedOps'];\n          infos['abandonOps'] = obj['abandonOps'];\n          infos['wholeSubtreeSearchOps'] = obj['wholeSubtreeSearchOps'];\n          infos['oneLevelSearchOps'] = obj['oneLevelSearchOps'];\n          infos['searchOps'] = obj['searchOps'];\n          infos['listOps'] = obj['listOps'];\n          infos['modifyRDNOps'] = obj['modifyRDNOps'];\n          infos['modifyEntryOps'] = obj['modifyEntryOps'];\n          infos['removeEntryOps'] = obj['removeEntryOps'];\n          infos['addEntryOps'] = obj['addEntryOps'];\n          infos['compareOps'] = obj['compareOps'];\n          infos['readOps'] = obj['readOps'];\n          infos['inOps'] = obj['inOps'];\n        }\n\n        if (metricName === 'OutgoingOperations') {\n          infos['chainings'] = obj['chainings'];\n          infos['referralsReturned'] = obj['referralsReturned'];\n        }\n\n        if (metricName === 'Replications') {\n          infos['repUpdatesIn'] = obj['repUpdatesIn'];\n          infos['repUpdatesOut'] = obj['repUpdatesOut'];\n        }\n\n        if (metricName === 'TrafficVolume') {\n          infos['inBytes'] = obj['inBytes'];\n          infos['outBytes'] = obj['outBytes'];\n        }\n\n        metricParent[metricName] = infos;\n      }\n\n      if (obj.dn.match(DHOST_REGEX)) {\n        var metricParent = outputData['dhost'];\n\n        var metricName = obj.dn.split(',')[0].slice(3);\n\n        if (metricName === 'InBoundConnection') {\n          infos['InBoundConnectionCount'] = obj['InBoundConnectionCount'];\n          infos['MaxInBoundConnection'] = obj['MaxInBoundConnection'];\n        }\n\n        if (metricName === 'ThreadPool') {\n          infos['ThreadWaitingQueuePeakItems'] =\n            obj['ThreadWaitingQueuePeakItems'];\n          infos['ThreadWaitingQueueItems'] = obj['ThreadWaitingQueueItems'];\n          infos['ThreadMaxWaitTime'] = obj['ThreadMaxWaitTime'];\n          infos['ThreadMinWaitTime'] = obj['ThreadMinWaitTime'];\n          infos['ThreadPoolReadyQueueMaxWaitTime'] =\n            obj['ThreadPoolReadyQueueMaxWaitTime'];\n          infos['ThreadPoolReadyQueueItems'] = obj['ThreadPoolReadyQueueItems'];\n          infos['ThreadPeakWorkers'] = obj['ThreadPeakWorkers'];\n          infos['ThreadsWorkers'] = obj['ThreadsWorkers'];\n          infos['ThreadsIdle'] = obj['ThreadsIdle'];\n          infos['ThreadsDied'] = obj['ThreadsDied'];\n          infos['ThreadsSpawned'] = obj['ThreadsSpawned'];\n        }\n        metricParent[metricName] = infos;\n      }\n\n      if (obj.dn.match(DCLIENT_REGEX)) {\n        var metricParent = outputData['dclient'];\n\n        var metricName = obj.dn.split(',')[0].slice(3);\n\n        if (metricName === 'OutBoundConnection') {\n          infos['RefusedOutBoundConnection'] = obj['RefusedOutBoundConnection'];\n          infos['TotalOpenOutBoundConnection'] =\n            obj['TotalOpenOutBoundConnection'];\n          infos['MaxOutBoundConnection'] = obj['MaxOutBoundConnection'];\n        }\n\n        if (metricName === 'OutBoundContext') {\n          infos['ActiveOutBoundContextCount'] =\n            obj['ActiveOutBoundContextCount'];\n          infos['TotalOutBoundContextCount'] = obj['TotalOutBoundContextCount'];\n        }\n        metricParent[metricName] = infos;\n      }\n\n      if (obj.dn.match(CACHESTATISTICS_REGEX)) {\n        var metricParent = outputData['recordManager']['cacheStatistics'];\n\n        var metricName = obj.dn.split(',')[0].slice(3);\n\n        if (\n          metricName === 'CacheFaultLooks' ||\n          metricName === 'CacheFaults' ||\n          metricName === 'ItemsCached' ||\n          metricName === 'OldVersionCachedCount' ||\n          metricName === 'HitLooks' ||\n          metricName === 'Hits'\n        ) {\n          infos['Total'] = obj['Total'];\n          infos['BlockCache'] = obj['BlockCache'];\n          infos['EntryCache'] = obj['EntryCache'];\n        }\n\n        if (\n          metricName === 'CurrentSize' ||\n          metricName === 'MaximumSize' ||\n          metricName === 'OldVersionCachedSize'\n        ) {\n          infos['TotalSize'] = obj['TotalSize'];\n          infos['BlockCacheSize'] = obj['BlockCacheSize'];\n          infos['EntryCacheSize'] = obj['EntryCacheSize'];\n        }\n\n        metricParent[metricName] = infos;\n      }\n\n      if (obj.dn === 'cn=CheckPointThreadData,cn=RecordManager,cn=Monitor') {\n        infos['CheckPointThreadBlockSize'] =\n          obj['CheckPointThreadBlockSize-start_count'];\n        infos['CheckPointThreadDirtyCacheBlocks'] =\n          obj['CheckPointThreadDirtyCacheBlocks'];\n        infos['CheckPointThreadDataBlocksWritten'] =\n          obj['CheckPointThreadDataBlocksWritten'];\n        infos['CheckPointThreadLogBlocksWritten'] =\n          obj['CheckPointThreadLogBlocksWritten'];\n        infos['CheckPointThreadWritingDataBlocks'] =\n          obj['CheckPointThreadWritingDataBlocks'];\n        infos['CheckPointThreadForceStartTime'] =\n          obj['CheckPointThreadForceStartTime'];\n        infos['CheckPointThreadIsForced'] = obj['CheckPointThreadIsForced'];\n        infos['CheckPointThreadStartTime'] = obj['CheckPointThreadStartTime'];\n        infos['CheckPointThreadIsRunning'] = obj['CheckPointThreadIsRunning'];\n\n        outputData['recordManager']['CheckPointThreadData'] = infos;\n      }\n      if (obj.dn === 'cn=driverSet_Stats,cn=IDM,cn=Monitor') {\n        infos['autoStartCount'] = obj['startUpOption_auto-start_count'];\n        infos['manualStartCount'] = obj['startUpOption_manual_count'];\n        infos['disabledCount'] = obj['startUpOption_disabled_count'];\n        infos['running'] = obj['running'];\n        infos['stopped'] = obj['stopped'];\n        infos['numberOfDrivers'] = obj['numberOfDrivers'];\n\n        outputData['idm']['driverSet'] = infos;\n      }\n\n      if (obj.dn === 'cn=Size,cn=RecordManager,cn=Monitor') {\n        infos['CurrentTransactionID'] = obj['CurrentTransactionID'];\n        infos['TotalDIBSize'] = obj['TotalDIBSize'];\n        infos['DIBStreamFileSize'] = obj['DIBStreamFileSize'];\n        infos['DIBRflmFileSize'] = obj['DIBRflmFileSize'];\n        infos['DIBRollBackFileSize'] = obj['DIBRollBackFileSize'];\n        infos['DIBFileSize'] = obj['DIBFileSize'];\n\n        outputData['recordManager']['dib'] = infos;\n      }\n\n      if (obj.dn === 'cn=EngineVersion,cn=IDM,cn=Monitor') {\n        outputData['idm']['engine']['version'] = obj['EngineVersion'];\n      }\n\n      if (obj.dn === 'cn=Status,cn=Agent,cn=Monitor') {\n        infos['eDirectoryAgentVersion'] = obj['eDirectoryAgentVersion'];\n        infos['eDirectoryUpTime'] = obj['eDirectoryUpTime'];\n\n        outputData['agent']['status'] = infos;\n      }\n\n      if (obj.dn === 'cn=heap,cn=memory_stats,cn=jvm_stats,cn=IDM,cn=Monitor') {\n        infos['total'] = obj['total'];\n        infos['used'] = obj['used'];\n        infos['comitted'] = obj['comitted'];\n        infos['initial'] = obj['initial'];\n\n        outputData['idm']['jvm_stats']['memory_stats']['heap'] = infos;\n      }\n\n      if (obj.dn === 'cn=thread_stats,cn=jvm_stats,cn=IDM,cn=Monitor') {\n        infos['total_shared_count'] = obj['total_shared_count'];\n        infos['peak_count'] = obj['peak_count'];\n        infos['current_count'] = obj['current_count'];\n        infos['daemon_count'] = obj['daemon_count'];\n\n        outputData['idm']['jvm_stats']['thread_stats'] = infos;\n      }\n\n      if (\n        obj.dn ===\n        'cn=workflowstatistics_info,cn=workflow_stats,cn=IDM,cn=Monitor'\n      ) {\n        infos['newRequestsInLast10Secs'] = obj['newRequestsInLast10Secs'];\n        infos['newRequestsInLast1Min'] = obj['newRequestsInLast1Min'];\n        infos['newRequestsInLast5Mins'] = obj['newRequestsInLast5Mins'];\n        infos['inProgressWorkflows'] = obj['inProgressWorkflows'];\n        infos['terminatedWorkflows'] = obj['terminatedWorkflows'];\n        infos['failedWorkflows'] = obj['failedWorkflows'];\n        infos['completedWorkflowsInLast10Secs'] =\n          obj['completedWorkflowsInLast10Secs'];\n        infos['completedWorkflowsInLast1Min'] =\n          obj['completedWorkflowsInLast1Min'];\n        infos['completedWorkflowsInLast5Mins'] =\n          obj['completedWorkflowsInLast5Mins'];\n        infos['completedWorkflows'] = obj['completedWorkflows'];\n        infos['totalWorkflows'] = obj['totalWorkflows'];\n\n        outputData['idm']['workflowStats']['workflowStatisticsInfo'] = infos;\n      }\n    }\n  }\n\n  for (i = 0; i < driversList.length; i++) {\n    driver = driversList[i];\n    driverInfos =\n      'cn=cache,cn=subscriber,cn=ProcessedOperationsCount,' + driver.dn;\n    parsedData.map(function (obj) {\n      if (obj.dn === driverInfos) {\n        driversList[i].infos['unprocessedCache'] = obj['unprocessed-size'];\n\t\tdriversList[i].infos['cacheSize'] = obj['size'];\n      }\n    });\n  }\n\n  outputData['idm']['driverSet']['drivers'] = driversList;\n\n  return outputData;\n}\n\nparsedData = parseLDIF(value);\n\noutputData = generateSummary(parsedData);\n\nreturn JSON.stringify(outputData);"
+                                ]
+                            }
+                        ],
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "c380d7eb4711470381ff90f500f70546",
+                                "expression": "nodata(/Opentext - eDirectory and IDM Engine - Agente Zabbix/edirectory.monitor.discovery[{$EDIR.MONITORING.USR}, {$EDIR.MONITORING.PWD}],5m)=1",
+                                "name": "eDirectory: Error retrieving eDirectory monitoring information",
+                                "priority": "HIGH",
+                                "manual_close": "YES"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "77f022a960f445e6b637c63bf1b20cc8",
+                        "name": "Port Available: LDAP ({$OPENTEXT.LDAP.PORT})",
+                        "key": "net.tcp.service[tcp,,{$OPENTEXT.LDAP.PORT}]",
+                        "description": "eDirectory LDAP Port",
+                        "triggers": [
+                            {
+                                "uuid": "5c2cb4344a56497ca1d03930632345b9",
+                                "expression": "max(/Opentext - eDirectory and IDM Engine - Agente Zabbix/net.tcp.service[tcp,,{$OPENTEXT.LDAP.PORT}],3m)=0",
+                                "name": "eDirectory: Port 389 (LDAP) not available on {HOST.NAME}",
+                                "opdata": "Estado Atual: {ITEM.LASTVALUE}",
+                                "priority": "HIGH"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "1778477f5c4649dcb0912fdd3e06e2a8",
+                        "name": "Port Available: LDAPS ({$OPENTEXT.LDAPS.PORT})",
+                        "key": "net.tcp.service[tcp,,{$OPENTEXT.LDAPS.PORT}]",
+                        "description": "eDirectory Encrypted Port (LDAPS)",
+                        "triggers": [
+                            {
+                                "uuid": "89bbea5fd4b2437c89536b339083a17f",
+                                "expression": "max(/Opentext - eDirectory and IDM Engine - Agente Zabbix/net.tcp.service[tcp,,{$OPENTEXT.LDAPS.PORT}],3m)=0",
+                                "name": "eDirectory: Port 636 (LDAPS) not available on {HOST.NAME}",
+                                "opdata": "Estado Atual: {ITEM.LASTVALUE}",
+                                "priority": "HIGH"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "13a2145e03b449b58fe5f8d39c092ddc",
+                        "name": "Port Available: Novell NCP ({$OPENTEXT.NCP.PORT})",
+                        "key": "net.tcp.service[tcp,,{$OPENTEXT.NCP.PORT}]",
+                        "description": "eDirectory NCP Port",
+                        "triggers": [
+                            {
+                                "uuid": "ff251845ab194fd8819b50716c8cb853",
+                                "expression": "max(/Opentext - eDirectory and IDM Engine - Agente Zabbix/net.tcp.service[tcp,,{$OPENTEXT.NCP.PORT}],3m)=0",
+                                "name": "eDirectory: Service PORT NCP (524) not available {HOST.NAME}",
+                                "opdata": "Estado Atual: {ITEM.LASTVALUE}",
+                                "priority": "HIGH"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "df3e6552b2314737bd09d6fb2914e9f0",
+                        "name": "Certificate - LDAPS - Subject alternative name",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.alternative_names",
+                        "history": "7d",
+                        "value_type": "TEXT",
+                        "description": "The subject alternative name extension allows identities to be bound to the subject of the certificate.  These identities may be included in addition to or in place of the identity in the subject field of the certificate.  Defined options include an Internet electronic mail address, a DNS name, an IP address, and a Uniform Resource Identifier (URI).",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.x509.alternative_names"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "9680430eea9d46b4850962c4ac04a760",
+                        "name": "Certificate - LDAPS - Issuer",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.issuer",
+                        "history": "7d",
+                        "value_type": "TEXT",
+                        "description": "The field identifies the entity that has signed and issued the certificate.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.x509.issuer"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "c184c7b7e5234c5d953c45ae6ca3be04",
+                        "name": "Certificate - LDAPS - Last validation status",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.message",
+                        "history": "7d",
+                        "value_type": "TEXT",
+                        "description": "Last check result message.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.result.message"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "0b3aa41e969649b6b7995b8ca0c755b6",
+                        "name": "Certificate - LDAPS - Expires on",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.not_after",
+                        "history": "7d",
+                        "units": "unixtime",
+                        "description": "The date on which the certificate validity period ends.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.x509.not_after.timestamp"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "cacee881e8964b81945f22b062a71dd8",
+                                "expression": "(last(/Opentext - eDirectory and IDM Engine - Agente Zabbix/opentext.edirectory.cert.not_after) - now()) / 86400 < {$CERT.EXPIRY.HIGH}",
+                                "name": "SSL certificate expires soon",
+                                "event_name": "SSL certificate expires soon (less than {$CERT.EXPIRY.HIGH} days)",
+                                "priority": "HIGH",
+                                "description": "The SSL certificate should be updated or it will become untrusted."
+                            },
+                            {
+                                "uuid": "a98431c0f0c14ff8b10d3cb052b577e0",
+                                "expression": "(last(/Opentext - eDirectory and IDM Engine - Agente Zabbix/opentext.edirectory.cert.not_after) - now()) / 86400 < {$CERT.EXPIRY.WARN}",
+                                "name": "SSL certificate expires soon",
+                                "event_name": "SSL certificate expires soon (less than {$CERT.EXPIRY.WARN} days)",
+                                "priority": "WARNING",
+                                "description": "The SSL certificate should be updated or it will become untrusted.",
+                                "dependencies": [
+                                    {
+                                        "name": "SSL certificate expires soon",
+                                        "expression": "(last(/Opentext - eDirectory and IDM Engine - Agente Zabbix/opentext.edirectory.cert.not_after) - now()) / 86400 < {$CERT.EXPIRY.HIGH}"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "908f2aea91614af98e4dc1e780e8a035",
+                        "name": "Certificate - LDAPS - Valid from",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.not_before",
+                        "history": "7d",
+                        "units": "unixtime",
+                        "description": "The date on which the certificate validity period begins.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.x509.not_before.timestamp"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "c889c8aef07b436ea14b1d6a31993720",
+                        "name": "Certificate - LDAPS - Public key algorithm",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.public_key_algorithm",
+                        "history": "7d",
+                        "value_type": "CHAR",
+                        "description": "The digital signature algorithm is used to verify the signature of a certificate.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.x509.public_key_algorithm"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b88e2609391b4ff1bf71426063372932",
+                        "name": "Certificate - LDAPS - Serial number",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.serial_number",
+                        "history": "7d",
+                        "value_type": "CHAR",
+                        "description": "The serial number is a positive integer assigned by the CA to each certificate. It is unique for each certificate issued by a given CA. Non-conforming CAs may issue certificates with serial numbers that are negative or zero.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.x509.serial_number"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "73b268bbc80a44d4928ed1384adaecd4",
+                        "name": "Certificate - LDAPS - Fingerprint",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.sha1_fingerprint",
+                        "history": "7d",
+                        "value_type": "CHAR",
+                        "description": "The Certificate Signature (SHA1 Fingerprint or Thumbprint) is the hash of the entire certificate in DER form.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sha1_fingerprint"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "72ced41f76b44d3e90aeb8e279f7e948",
+                                "expression": "last(/Opentext - eDirectory and IDM Engine - Agente Zabbix/opentext.edirectory.cert.sha1_fingerprint) <> last(/Opentext - eDirectory and IDM Engine - Agente Zabbix/opentext.edirectory.cert.sha1_fingerprint,#2)",
+                                "name": "Fingerprint has changed",
+                                "event_name": "Fingerprint has changed (new version: {ITEM.VALUE})",
+                                "priority": "INFO",
+                                "description": "The SSL certificate fingerprint has changed. If you did not update the certificate, it may mean your certificate has been hacked. Acknowledge to close the problem manually.\nThere could be multiple valid certificates on some installations. In this case, the trigger will have a false positive. You can ignore it or disable the trigger.",
+                                "manual_close": "YES"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "81900edadb5d484b8adca4c99045f4d7",
+                        "name": "Certificate - LDAPS - Signature algorithm",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.signature_algorithm",
+                        "history": "7d",
+                        "value_type": "CHAR",
+                        "description": "The algorithm identifier for the algorithm used by the CA to sign the certificate.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.x509.signature_algorithm"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "380b9ebeb60d4c8d8e16acd4b1da73b2",
+                        "name": "Certificate - LDAPS - Subject",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.subject",
+                        "history": "7d",
+                        "value_type": "TEXT",
+                        "description": "The field identifies the entity associated with the public key stored in the subject public key field.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.x509.subject"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "cd88aab99c4c42cf94727576e5b20a86",
+                        "name": "Certificate - LDAPS - Validation result",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.validation",
+                        "history": "7d",
+                        "value_type": "CHAR",
+                        "description": "The certificate validation result. Possible values: valid/invalid/valid-but-self-signed",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.result.value"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "4d218d949e6042b5a0ca886b2e96df3b",
+                                "expression": "find(/Opentext - eDirectory and IDM Engine - Agente Zabbix/opentext.edirectory.cert.validation,,\"like\",\"invalid\")=1",
+                                "name": "SSL certificate is invalid",
+                                "priority": "AVERAGE",
+                                "description": "SSL certificate has expired or it is issued for another domain."
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "1f1c910768b34f2d9c7533fdadc50a2a",
+                        "name": "Certificate - LDAPS - Version",
+                        "type": "DEPENDENT",
+                        "key": "opentext.edirectory.cert.version",
+                        "history": "7d",
+                        "value_type": "CHAR",
+                        "description": "The version of the encoded certificate.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.x509.version"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]"
+                        },
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "cert"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "474aaa02752e49fe816598fe21943a3e",
+                        "name": "Service Status: eDirectory / IDM Engine (ndsd)",
+                        "type": "ZABBIX_ACTIVE",
+                        "key": "systemd.unit.info[{$OPENTEXT.NDSD.SERVICE},ActiveState]",
+                        "value_type": "TEXT",
+                        "description": "Monitoring eDirectory (ndsd) service",
+                        "triggers": [
+                            {
+                                "uuid": "09037c0e1d0544388377ed23b93ca4bf",
+                                "expression": "last(/Opentext - eDirectory and IDM Engine - Agente Zabbix/systemd.unit.info[{$OPENTEXT.NDSD.SERVICE},ActiveState])<>\"active\"",
+                                "name": "eDirectory: Service (ndsd) not running on {HOST.NAME}",
+                                "opdata": "Estado Atual: {ITEM.LASTVALUE}",
+                                "priority": "HIGH"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "7731ead048384541b34fee18210c9352",
+                        "name": "Service Status: Identity Console (netiq-identityconsole)",
+                        "type": "ZABBIX_ACTIVE",
+                        "key": "systemd.unit.info[{$OPENTEXT.NETIQ.IDENTITYCONSOLE.SERVICE},ActiveState]",
+                        "value_type": "TEXT",
+                        "description": "Monitoring Identity Console service",
+                        "triggers": [
+                            {
+                                "uuid": "884a8548b6eb4fed8eb14525afec4927",
+                                "expression": "last(/Opentext - eDirectory and IDM Engine - Agente Zabbix/systemd.unit.info[{$OPENTEXT.NETIQ.IDENTITYCONSOLE.SERVICE},ActiveState])<>\"active\"",
+                                "name": "Identity Console: Service (netiq.identifyconsole) not running on {HOST.NAME}",
+                                "opdata": "Estado Atual: {ITEM.LASTVALUE}",
+                                "priority": "HIGH"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "c956c0fded5445b5983bca7893a61942",
+                        "name": "Get LDAPS certificate informations",
+                        "key": "web.certificate.get[{HOST.DNS},{$OPENTEXT.LDAPS.PORT},{HOST.IP}]",
+                        "delay": "15m",
+                        "history": "0",
+                        "value_type": "TEXT",
+                        "description": "Returns the JSON with attributes of a certificate of the requested site.",
+                        "preprocessing": [
+                            {
+                                "type": "DISCARD_UNCHANGED_HEARTBEAT",
+                                "parameters": [
+                                    "6h"
+                                ]
+                            }
+                        ],
+                        "tags": [
+                            {
+                                "tag": "component",
+                                "value": "raw"
+                            }
+                        ]
+                    }
+                ],
+                "discovery_rules": [
+                    {
+                        "uuid": "b5d6b3291a57441ab5469204c6bf1189",
+                        "name": "Drivers discovery",
+                        "type": "DEPENDENT",
+                        "key": "edirectory.monitor.dependent.drivers.discovery",
+                        "item_prototypes": [
+                            {
+                                "uuid": "c0a18446d04d45d4967b4af02f781ffd",
+                                "name": "Driver {#DRIVERNAME} - Cache Size",
+                                "type": "DEPENDENT",
+                                "key": "edirectory.monitor.dependent.driver[{#DRIVERNAME}, cacheSize]",
+                                "trends": "0",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.[?(@.name=='{#DRIVERNAME}')].infos.cacheSize.first()"
+                                        ],
+                                        "error_handler": "DISCARD_VALUE"
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "edirectory.monitor.dependent.drivers"
+                                },
+                                "tags": [
+                                    {
+                                        "tag": "idm",
+                                        "value": "driver"
+                                    }
+                                ]
+                            },
+                            {
+                                "uuid": "0d979415120b4aeebfbfb0eefea1938b",
+                                "name": "Driver {#DRIVERNAME} - Driver State",
+                                "type": "DEPENDENT",
+                                "key": "edirectory.monitor.dependent.driver[{#DRIVERNAME}, driverState]",
+                                "value_type": "TEXT",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.[?(@.name=='{#DRIVERNAME}')].infos.driverState.first()"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "edirectory.monitor.dependent.drivers"
+                                },
+                                "tags": [
+                                    {
+                                        "tag": "idm",
+                                        "value": "driver"
+                                    }
+                                ]
+                            },
+                            {
+                                "uuid": "cc9d1b52436449db9e652272e22123ba",
+                                "name": "Driver {#DRIVERNAME} - Start Option",
+                                "type": "DEPENDENT",
+                                "key": "edirectory.monitor.dependent.driver[{#DRIVERNAME}, startOption]",
+                                "value_type": "TEXT",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.[?(@.name=='{#DRIVERNAME}')].infos.startOption.first()"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "edirectory.monitor.dependent.drivers"
+                                },
+                                "tags": [
+                                    {
+                                        "tag": "idm",
+                                        "value": "driver"
+                                    }
+                                ]
+                            },
+                            {
+                                "uuid": "563b576c1942474c81c18bcb5e063a46",
+                                "name": "Driver {#DRIVERNAME} - Unprocessed Cache",
+                                "type": "DEPENDENT",
+                                "key": "edirectory.monitor.dependent.driver[{#DRIVERNAME}, unprocessedCache]",
+                                "trends": "0",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.[?(@.name=='{#DRIVERNAME}')].infos.unprocessedCache.first()"
+                                        ],
+                                        "error_handler": "DISCARD_VALUE"
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "edirectory.monitor.dependent.drivers"
+                                },
+                                "tags": [
+                                    {
+                                        "tag": "idm",
+                                        "value": "driver"
+                                    }
+                                ],
+                                "trigger_prototypes": [
+                                    {
+                                        "uuid": "be2b2afab93c41e3874f48925c6ad69f",
+                                        "expression": "min(/Opentext - eDirectory and IDM Engine - Agente Zabbix/edirectory.monitor.dependent.driver[{#DRIVERNAME}, unprocessedCache],3h)>0",
+                                        "name": "eDirectory: Driver {#DRIVERNAME} - Unprocessed Cache",
+                                        "priority": "HIGH"
+                                    }
+                                ]
+                            }
+                        ],
+                        "trigger_prototypes": [
+                            {
+                                "uuid": "4631ce0d21e849069c8dafa32d37796a",
+                                "expression": "last(/Opentext - eDirectory and IDM Engine - Agente Zabbix/edirectory.monitor.dependent.driver[{#DRIVERNAME}, driverState])<>\"running\" and last(/Opentext - eDirectory and IDM Engine - Agente Zabbix/edirectory.monitor.dependent.driver[{#DRIVERNAME}, startOption])=\"autostart\"",
+                                "name": "eDirectory: Driver {#DRIVERNAME} - Driver State",
+                                "priority": "HIGH"
+                            }
+                        ],
+                        "master_item": {
+                            "key": "edirectory.monitor.dependent.drivers"
+                        },
+                        "lld_macro_paths": [
+                            {
+                                "lld_macro": "{#DRIVERNAME}",
+                                "path": "$.name"
+                            }
+                        ]
+                    }
+                ],
+                "macros": [
+                    {
+                        "macro": "{$CERT.EXPIRY.HIGH}",
+                        "value": "15"
+                    },
+                    {
+                        "macro": "{$CERT.EXPIRY.WARN}",
+                        "value": "45"
+                    },
+                    {
+                        "macro": "{$EDIR.MONITORING.PWD}",
+                        "type": "SECRET_TEXT"
+                    },
+                    {
+                        "macro": "{$EDIR.MONITORING.USR}",
+                        "value": "USER_MONITOR_DN",
+                        "description": "Ex: cn=monitoruser,ou=myorgunit,o=org"
+                    },
+                    {
+                        "macro": "{$OPENTEXT.LDAP.PORT}",
+                        "value": "389"
+                    },
+                    {
+                        "macro": "{$OPENTEXT.LDAPS.PORT}",
+                        "value": "636"
+                    },
+                    {
+                        "macro": "{$OPENTEXT.NCP.PORT}",
+                        "value": "524"
+                    },
+                    {
+                        "macro": "{$OPENTEXT.NDSD.SERVICE}",
+                        "value": "ndsdtmpl-etc-opt-novell-eDirectory-conf-nds.conf@-etc-opt-novell-eDirectory-conf-env.service",
+                        "description": "NDSD service name"
+                    },
+                    {
+                        "macro": "{$OPENTEXT.NETIQ.IDENTITYCONSOLE.SERVICE}",
+                        "value": "netiq-identityconsole.service"
+                    },
+                    {
+                        "macro": "{$TRANSACTION_ID:CRITICAL}",
+                        "value": "4026531840",
+                        "description": "Transaction ID critical limit"
+                    },
+                    {
+                        "macro": "{$TRANSACTION_ID:CRITICAL85}",
+                        "value": "3422552064",
+                        "description": "85% of Transaction ID Maximum"
+                    },
+                    {
+                        "macro": "{$TRANSACTION_ID:CRITICAL90}",
+                        "value": "3623878656",
+                        "description": "90% of Transaction ID Maximum"
+                    },
+                    {
+                        "macro": "{$TRANSACTION_ID:MAX}",
+                        "value": "4294959104",
+                        "description": "Transaction ID maximum limit"
+                    }
+                ]
+            }
+        ]
+    }
+}
