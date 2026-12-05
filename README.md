@@ -47,7 +47,17 @@ LDAPTLS_REQCERT=allow ldapsearch -x -H "ldaps://localhost:636" -b cn=monitor -D 
 
 **Observation:** You may need to adjust your LDAP query depending on the certificate settings in your environment.
 
-The UserParameters configuration file consists in the following line:
+### Manual configuration
+
+For configure the UserParameters manually, you have to create a configuration file in the folder `/etc/zabbix/zabbix_agent2.d/`
+For this execute the following commands:
+
+```bash
+cd /etc/zabbix/zabbix_agent2.d/
+touch edirectory-monitoring.conf
+```
+
+The content of this configuration file consists in the following line:
 
 ```bash
 UserParameter=edirectory.monitor.discovery[*],LDAPTLS_REQCERT=allow ldapsearch -x -H "ldaps://localhost:636" -b cn=monitor -D $1 -w $2 "(cn=*)"
@@ -55,14 +65,17 @@ UserParameter=edirectory.monitor.discovery[*],LDAPTLS_REQCERT=allow ldapsearch -
 
 The parameters `<USER_DN>` and `<USER_PWD>` will be passed dynamically through `$1` and `$2` accordingly with the defined template macros `EDIR.MONITORING.USR` and `EDIR.MONITORING.PWD`.
 
-You can automate this process using the Ansible playbook available in this repository.
-For this adjust the inventory.ini with the target servers you want to monitor.
+### Automating configuration
 
-After adjust the inventory.ini file just execute the following ansible command:
+You can automate this process using the Ansible playbook available in this repository.
+For this adjust the `inventory.ini` file inside `ansible` folder with the target servers you want to monitor.
+
+After adjust the `inventory.ini` file just execute the following ansible command:
 
 ```bash
 git clone https://github.com/lspaulucio/edirectory-monitoring-zabbix.git
 cd edirectory-monitoring-zabbix/ansible
+# Remember to edit the inventory.ini file to include the target hosts
 
 # Use this command first to check if is everything right
 ansible-playbook -i inventory.ini configure_edirectory_monitoring_zabbix.yml --check
