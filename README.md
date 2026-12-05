@@ -139,7 +139,7 @@ After linking the template to your monitored hosts, navigate to the host (or tem
 The preprocessing script can be found in the item `Get eDirectory monitoring informations`.
 
 1. Go to preprocessing tab.
-2. Click on the pencil at the left of step 2.
+2. Click on the pencil at the right of step 2.
 
 <img width="1049" height="302" alt="image" src="https://github.com/user-attachments/assets/302f21ce-50bb-454d-a6f9-76072b3a5113" />
 
